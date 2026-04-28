@@ -1,27 +1,38 @@
-# 💻 Hardware Manager API
+# NEXUS - Gelişmiş Donanım Yönetim Sistemi 🚀
 
-A simple ASP.NET Core Web API for managing gaming laptop performance profiles.
+NEXUS, oyuncu dizüstü bilgisayarlarının (Gaming Laptop) performans, termal durum ve güç limitlerini (SPL/SPPT) yönetmek amacıyla geliştirilmiş **Full-Stack** bir web uygulamasıdır. 
 
-## 🚀 Features
+Bu proje, C# tarafında **Nesne Yönelimli Programlama (OOP)** prensiplerinin (Kalıtım, Çok Biçimlilik, Soyutlama, Arayüzler) modern bir RESTful API mimarisiyle nasıl entegre edileceğini ve React tabanlı dinamik bir önyüz ile nasıl konuşturulacağını göstermek amacıyla tasarlanmıştır.
 
-- 🔋 Power Limit Control
-- 🌪 Fan Curve Adjustment
-- 🎮 Target FPS Configuration
-- ⚡ GPU Clock Offset (Overclocking)
-- 🌈 RGB Mode Control
-- 🌡 Dynamic Thermal Calculation System
+## ✨ Özellikler
 
----
+* **Dinamik Termal Motor:** Güç Limiti (W), Fan Devri (RPM) ve GPU Saat Hızı (MHz) değerlerine göre anlık işlemci sıcaklığını hesaplayan özel C# algoritması.
+* **Termal Darboğaz (Throttling) Koruması:** Sıcaklıkların fizik kurallarına uygun olarak 30°C altına düşmesini veya 99°C'yi aşmasını engelleyen güvenlik mantığı.
+* **Premium React Önyüzü:** "Dark Mode" odaklı, interaktif kaydırıcılara (slider) ve gerçek zamanlı renk değiştiren sensör göstergelerine sahip modern UI.
+* **RESTful İletişim:** CORS politikaları ayarlanmış, temiz uç noktalara (endpoints) sahip .NET Web API.
 
-## 🧠 How It Works
+## 🛠️ Teknolojiler ve Mimari
 
-The system simulates thermal behavior based on hardware settings:
+**Frontend:**
+* React.js (Hooks: `useState`, `useEffect`)
+* Axios (HTTP İstekleri)
+* Vanilla CSS / Inline Styling
 
-- Every **10W power** → increases temperature
-- Every **50 MHz GPU offset** → increases temperature
-- Every **400 RPM fan speed** → decreases temperature
-- Minimum temperature is limited to **30°C**
+**Backend (C# .NET Web API):**
+* **Abstract Class (Soyut Sınıflar):** Tüm cihazların temelini oluşturan `Device.cs` sınıfı.
+* **Interface (Arayüzler):** Donanım kontrol metotlarını zorunlu kılan `IPerformanceControl` arayüzü.
+* **Inheritance (Kalıtım):** Temel cihaz sınıfından miras alan `GamingLaptop` nesnesi.
+* **Polymorphism (Çok Biçimlilik):** Alt sınıflarda ezilen (override) `GetStatus()` metodu.
+* **Service Pattern:** Veri yönetimi ve iş mantığını API Controller'ından izole eden `DeviceService` yapısı.
 
-All calculations are applied via:
+## 🚀 Kurulum ve Çalıştırma
 
+Projeyi yerel ortamınızda çalıştırmak için aşağıdaki adımları izleyin:
+
+### 1. Backend (C# API) Kurulumu
+1. Terminalde `backend` klasörüne gidin.
+2. Gerekli paketleri geri yükleyin ve API'yi başlatın:
+   ```bash
+   dotnet restore
+   dotnet run
 <img width="1658" height="904" alt="Ekran görüntüsü 2026-04-28 143215" src="https://github.com/user-attachments/assets/5f458cdb-8f69-49ad-b0c2-cf8854ed0bd7" />
