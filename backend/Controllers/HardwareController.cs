@@ -30,21 +30,18 @@ namespace HardwareManagerAPI.Controllers
             laptop.AdjustFanCurve(request.FanRPM);
             laptop.SetAdvancedFeatures(request.GpuClockOffset, request.RgbMode);
 
-            // Tüm ayarlar yapıldıktan sonra tek seferde hesapla
             laptop.ApplyAndCalculateThermals();
 
             return Ok(new { message = "Profil başarıyla güncellendi!" });
         }
     }
 
-    // DTO (Data Transfer Object)
     public class UpdateRequest
     {
         public int Id { get; set; }
         public int PowerLimit { get; set; }
         public int FanRPM { get; set; }
 
-        // Yeni alanlar
         public int GpuClockOffset { get; set; }
         public string RgbMode { get; set; } = string.Empty;
     }

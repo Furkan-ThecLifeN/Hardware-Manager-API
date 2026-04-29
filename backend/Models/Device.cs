@@ -6,7 +6,6 @@ namespace HardwareManagerAPI.Models
         public string Name { get; set; } = string.Empty;
         public int CurrentTemperature { get; set; }
 
-        // Çok biçimlilik (Polymorphism) için ezilebilir (overridable) bir metod
         public virtual string GetStatus()
         {
             return $"{Name} şu anda {CurrentTemperature}°C sıcaklıkta çalışıyor.";

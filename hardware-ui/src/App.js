@@ -3,7 +3,6 @@ import axios from 'axios';
 
 function App() {
   const [devices, setDevices] = useState([]);
-  // Her cihazın form state'ini tutmak için
   const [controls, setControls] = useState({});
 
   const API_URL = "http://localhost:5192/api/hardware";
@@ -17,7 +16,6 @@ function App() {
       const response = await axios.get(API_URL);
       setDevices(response.data);
       
-      // Gelen verilere göre slider başlangıç değerlerini ayarla
       const initialControls = {};
       response.data.forEach(dev => {
         initialControls[dev.id] = {
@@ -49,7 +47,7 @@ function App() {
         gpuClockOffset: parseInt(controls[id].gpuClockOffset),
         rgbMode: controls[id].rgbMode
       });
-      fetchDevices(); // Güncel sıcaklığı ve durumu backend'den geri al
+      fetchDevices();
     } catch (error) {
       console.error("Güncelleme hatası:", error);
     }
@@ -100,7 +98,6 @@ function App() {
               {/* Kontrol Paneli (Sliderlar) */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 
-                {/* SPL / SPPT Slider */}
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
                     <label style={{ fontSize: '0.85rem', color: '#a1a1aa', fontWeight: '600' }}>Platform Güç Limiti (SPL)</label>

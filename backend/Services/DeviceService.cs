@@ -4,7 +4,6 @@ namespace HardwareManagerAPI.Services
 {
     public class DeviceService
     {
-        // GitHub'da profesyonel durması için veriyi bir listede tutuyoruz
         private static List<GamingLaptop> _laptops = new List<GamingLaptop>
         {
             new GamingLaptop(1, "Asus ROG Strix", 144),
